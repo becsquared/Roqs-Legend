@@ -20,3 +20,27 @@ A 5v5 arena battle game (MOBA) in a single HTML page. It runs fully offline as a
 - **Controls** for touch (joystick and drag-to-aim skills) and for keyboard and mouse. See **How to Play** in the game.
 
 Everything is saved in the browser's local storage on your device.
+
+## Android app (Google Play)
+
+`android/` is a Trusted Web Activity wrapper. The Play Store app opens https://roqslegend.vercel.app/ full-screen in Chrome, with no browser bar. After the first launch the game's service worker caches it, so it plays offline. Package ID: `com.becsquared.roqslegend`.
+
+**Build it:**
+1. Install [Android Studio](https://developer.android.com/studio) and open the `android/` folder. It brings its own Java, Android SDK and Gradle.
+2. Choose **Build → Generate Signed App Bundle → Android App Bundle**. Create an upload key, store it **outside** this repo and back it up.
+3. Upload `app/release/app-release.aab` to the Play Console.
+
+**Hide the browser bar (Digital Asset Links):** create `.well-known/assetlinks.json` at the root of this repo with the SHA-256 fingerprints from Play Console → **Setup → App signing**. Add both the app signing key and the upload key, then push.
+
+```json
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.becsquared.roqslegend",
+    "sha256_cert_fingerprints": ["AA:BB:...app signing key...", "CC:DD:...upload key..."]
+  }
+}]
+```
+
+The browser bar stays visible until that file is live.

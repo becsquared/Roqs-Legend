@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The web app this Android app opens. Change only if the site moves.
+def twaHost = 'roqslegend.vercel.app'
+def twaUrl  = 'https://' + twaHost + '/'
+
+android {
+    namespace 'com.becsquared.roqslegend'
+    compileSdk 34
+
+    defaultConfig {
+        // The Play Store ID. It can never change after the first upload.
+        applicationId 'com.becsquared.roqslegend'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+
+        manifestPlaceholders = [hostName: twaHost, launchUrl: twaUrl]
+        resValue 'string', 'app_name', 'Roqs Legend'
+        resValue 'string', 'launch_url', twaUrl
+        resValue 'string', 'asset_statements',
+            '[{ "relation": ["delegate_permission/common.handle_all_urls"], ' +
+            '"target": { "namespace": "web", "site": "' + twaUrl + '" } }]'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}
