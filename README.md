@@ -4,6 +4,8 @@ A 5v5 arena battle game (MOBA) in a single HTML page. It runs fully offline as a
 
 ## Play
 
+**Live game:** https://roqslegend.vercel.app/. Open it once, then install it to play offline.
+
 - **On your computer:** open `index.html` in a browser. It works straight from the file.
 - **Install it to play offline:** serve this folder over http(s), for example with `python3 -m http.server` or GitHub Pages. Open it once, then use **⬇ Install** in the menu or your browser's "Add to Home Screen". The service worker (`sw.js`) caches everything, so it keeps working with no connection.
 
